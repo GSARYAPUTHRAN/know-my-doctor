@@ -1,69 +1,89 @@
-import Image from "next/image";
+import Link from "next/link";
+import { TopBar, Footer } from "@/components/chrome";
+import { Scanner } from "@/components/scanner";
+import { ScanButton } from "@/components/scan-button";
+
+const FIELDS = [
+  ["Registration number", "The number your doctor holds with the National Medical Commission or a state medical council, with the year it was granted."],
+  ["Degrees", "Every qualification, from MBBS onwards, with the college, the university and the year."],
+  ["Specialty and experience", "What they practise and how many years they have been practising it."],
+  ["Where they see patients", "Hospitals and clinics, consultation timings and the fee."],
+  ["Languages", "So you know you can be understood before you sit down."],
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <TopBar current="scan" />
+      <main>
+        <section className="container hero">
+          <div className="hero__copy">
+            <h1 className="rise">Know who is treating you</h1>
+            <p className="lead rise" style={{ "--i": 1 } as React.CSSProperties}>
+              Scan your doctor&apos;s code to see their registration and degrees.
+            </p>
+            <div className="hero__actions rise" style={{ "--i": 2 } as React.CSSProperties}>
+              <ScanButton />
+              <Link className="link" href="/find">Search by name</Link>
+            </div>
+          </div>
+          <Scanner />
+        </section>
+
+        <section className="band">
+          <div className="container">
+            <div className="section-head">
+              <h2>What the code shows you</h2>
+              <p>One page per doctor, laid out like the register it is checked against.</p>
+            </div>
+            <dl className="register">
+              {FIELDS.map(([k, v]) => (
+                <div className="register__row" key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <h2>How a profile is checked</h2>
+            </div>
+            <ol className="steps">
+              <li>
+                <h3>The doctor fills in their details</h3>
+                <p>Each doctor receives a private link and enters their registration, degrees and practice.</p>
+              </li>
+              <li>
+                <h3>We check the registration</h3>
+                <p>Our team matches the number against the medical council register before the verified seal appears.</p>
+              </li>
+              <li>
+                <h3>The code goes up at the clinic</h3>
+                <p>A printed card with the doctor&apos;s QR code sits at the desk, on the door or on the prescription.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section className="band band--indigo">
+          <div className="container">
+            <h2>No code to hand?</h2>
+            <p className="lead" style={{ marginTop: "var(--space-md)" }}>
+              Search verified doctors by name, specialty, city or registration number.
+            </p>
+            <form action="/find" className="searchbar" role="search">
+              <label className="visually-hidden" htmlFor="home-q">Search doctors</label>
+              <input id="home-q" className="input" name="q" placeholder="Name, specialty, city or registration number" />
+              <button className="btn" type="submit">Search</button>
+            </form>
+          </div>
+        </section>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }

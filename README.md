@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Know My Doctor
 
-## Getting Started
+Patients scan a QR code at the clinic and see the doctor's full, checked profile: medical council
+registration, degrees with college and year, specialty, experience, where they practise, fee and
+languages.
 
-First, run the development server:
+## How it works
+
+1. **Team invites a doctor.** At `/admin`, enter the doctor's name (and optionally mobile or email).
+   You get a private link `/onboard/<token>` with Copy, WhatsApp and email buttons.
+2. **Doctor fills the form.** Five steps: about you (photo, DOB, languages), registration (NMC or
+   state council, number, year, extra state registrations), degrees (MBBS onwards, college,
+   university, year), practice (hospitals, timings, fee, contact, memberships), review and
+   declaration. Drafts autosave on the device. On submit they get their QR code and a printable card.
+3. **Team checks the registration.** The profile shows "Verification pending" until someone checks
+   the number on the [Indian Medical Register](https://www.nmc.org.in/information-desk/indian-medical-register/)
+   and clicks **Mark as verified** at `/admin/doctors/<id>`. Any later edit by the doctor sends the
+   profile back for checking.
+4. **Patients scan.** The home page opens the camera and reads the QR (native `BarcodeDetector`
+   with a `jsQR` fallback), or takes a typed six-character code or a photo of the code. Verified
+   doctors are also searchable at `/find`.
+
+| Route | Who | What |
+| --- | --- | --- |
+| `/` | Patients | Scanner, code entry, search |
+| `/d/<CODE>` | Patients | Public profile |
+| `/d/<CODE>/card` | Clinic | Printable QR card |
+| `/find?q=` | Patients | Search verified doctors |
+| `/onboard/<token>` | Doctor | Multi-step profile form |
+| `/admin` | Team | Invite, review queue, verify or reject |
+
+## Run it
 
 ```bash
+npm install
+cp .env.example .env.local   # set ADMIN_PASSWORD and a 64-char SESSION_SECRET
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Camera access needs HTTPS (or `localhost`). To test the scanner on a phone, deploy or use a tunnel.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before going live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Storage.** `src/lib/db.ts` writes `data/doctors.json`, fine for a pilot on one server. Move it to
+  Postgres (for example Supabase or Neon) before deploying to serverless hosts such as Vercel,
+  whose file system does not persist.
+- **Photos** are resized in the browser and stored inline; move them to object storage at scale.
+- **Admin** is one shared password. Replace it with per-person accounts once more than a couple of
+  people review profiles.
+- Set `NEXT_PUBLIC_SITE_URL` to the public domain so QR codes never point at an internal host.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js 16 (App Router, Cache Components), Tailwind 4, `qrcode` and `jsqr`.
