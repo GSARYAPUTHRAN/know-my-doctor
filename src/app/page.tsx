@@ -7,7 +7,7 @@ const FIELDS = [
   ["Registration number", "The number your doctor holds with the National Medical Commission or a state medical council, with the year it was granted."],
   ["Degrees", "Every qualification, from MBBS onwards, with the college, the university and the year."],
   ["Specialty and experience", "What they practise and how many years they have been practising it."],
-  ["Where they see patients", "Hospitals and clinics, consultation timings and the fee."],
+  ["Where they see patients", "Hospitals and clinics they practise at, with consultation timings."],
   ["Languages", "So you know you can be understood before you sit down."],
 ];
 

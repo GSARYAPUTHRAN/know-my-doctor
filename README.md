@@ -1,7 +1,7 @@
 # Know My Doctor
 
 Patients scan a QR code at the clinic and see the doctor's full, checked profile: medical council
-registration, degrees with college and year, specialty, experience, where they practise, fee and
+registration, degrees with college and year, specialty, experience, where they practise and
 languages.
 
 ## How it works
@@ -10,7 +10,7 @@ languages.
    You get a private link `/onboard/<token>` with Copy, WhatsApp and email buttons.
 2. **Doctor fills the form.** Five steps: about you (photo, DOB, languages), registration (NMC or
    state council, number, year, extra state registrations), degrees (MBBS onwards, college,
-   university, year), practice (hospitals, timings, fee, contact, memberships), review and
+   university, year), practice (hospitals, timings, contact, memberships), review and
    declaration. Drafts autosave on the device. On submit they get their QR code and a printable card.
 3. **Team checks the registration.** The profile shows "Verification pending" until someone checks
    the number on the [Indian Medical Register](https://www.nmc.org.in/information-desk/indian-medical-register/)

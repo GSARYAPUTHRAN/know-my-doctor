@@ -162,14 +162,7 @@ export default async function ProfilePage({ params }: PageProps<"/d/[code]">) {
           </div>
 
           <aside className="profile-aside">
-            {p.consultationFee && (
-              <div>
-                <span className="label">Consultation fee</span>
-                <p style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)", lineHeight: 1.1 }}>
-                  ₹{p.consultationFee}
-                </p>
-              </div>
-            )}
+            {(p.clinicPhone || p.publicEmail || p.website) && <h2>Contact the clinic</h2>}
             {p.clinicPhone && <a className="btn" href={`tel:${p.clinicPhone.replace(/\s/g, "")}`}>Call the clinic</a>}
             {p.publicEmail && <a className="link" href={`mailto:${p.publicEmail}`} style={{ justifySelf: "start" }}>{p.publicEmail}</a>}
             {p.website && <a className="link" href={p.website.startsWith("http") ? p.website : `https://${p.website}`} target="_blank" rel="noreferrer" style={{ justifySelf: "start" }}>Website</a>}

@@ -365,13 +365,10 @@ export function Wizard({ token, status, initial }: { token: string; code?: strin
                       </button>
                     )}
                     <div className="grid-2">
-                      <Text id="fee" label="Consultation fee (₹)" value={p.consultationFee} onChange={(v) => up({ consultationFee: v.replace(/\D/g, "").slice(0, 6) })} error={err("consultationFee")} inputMode="numeric" placeholder="Optional" />
                       <Text id="phone" label="Clinic phone" value={p.clinicPhone} onChange={(v) => up({ clinicPhone: v })} error={err("clinicPhone")} type="tel" placeholder="Shown publicly" />
-                    </div>
-                    <div className="grid-2">
                       <Text id="email" label="Public email" value={p.publicEmail} onChange={(v) => up({ publicEmail: v })} error={err("publicEmail")} type="email" placeholder="Optional" />
-                      <Text id="web" label="Website" value={p.website} onChange={(v) => up({ website: v })} placeholder="Optional" />
                     </div>
+                    <Text id="web" label="Website" value={p.website} onChange={(v) => up({ website: v })} placeholder="Optional" />
                     <TagInput id="members" label="Memberships" values={p.memberships} onChange={(v) => up({ memberships: v })} placeholder="Indian Medical Association, life member" />
                     <TagInput id="awards" label="Awards and honours" values={p.awards} onChange={(v) => up({ awards: v })} placeholder="Award, awarding body, year" />
                   </>
@@ -455,7 +452,6 @@ function Review({ p, onEdit }: { p: DoctorProfile; onEdit: (step: number) => voi
       ])} />
       <ReviewSection onEdit={onEdit} title="Practice" step={3} rows={[
         ...p.practices.filter((x) => x.hospital).map((x, i): [string, string] => [x.role || `Practice ${i + 1}`, [x.hospital, x.city, x.state, x.timings].filter(Boolean).join(", ")]),
-        ["Fee", p.consultationFee && `₹${p.consultationFee}`],
         ["Clinic phone", p.clinicPhone],
         ["Email", p.publicEmail],
         ["Website", p.website],

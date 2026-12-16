@@ -52,7 +52,6 @@ export function validateStep(step: number, p: DoctorProfile): Errors {
       if (x.hospital.trim() && !x.city.trim()) e[`prac.${i}.city`] = "Enter the city.";
       if (x.hospital.trim() && !x.state) e[`prac.${i}.state`] = "Choose the state.";
     });
-    if (p.consultationFee && !/^\d{1,6}$/.test(p.consultationFee)) e.consultationFee = "Enter the fee in rupees, numbers only.";
     if (p.publicEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.publicEmail)) e.publicEmail = "Check the email address.";
     if (p.clinicPhone && !/^[+\d][\d\s-]{7,16}$/.test(p.clinicPhone)) e.clinicPhone = "Check the phone number.";
   }
@@ -95,7 +94,6 @@ export function sanitize(input: DoctorProfile): DoctorProfile {
     practices: (input.practices ?? []).slice(0, 6).map((x) => ({
       hospital: s(x.hospital, 160), role: s(x.role, 80), city: s(x.city, 80), state: s(x.state, 60), address: s(x.address, 240), timings: s(x.timings, 160),
     })),
-    consultationFee: s(input.consultationFee, 6),
     memberships: list(input.memberships),
     awards: list(input.awards),
     clinicPhone: s(input.clinicPhone, 20),

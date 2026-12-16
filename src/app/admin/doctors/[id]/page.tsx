@@ -84,7 +84,6 @@ export default async function DoctorReview({ params }: PageProps<"/admin/doctors
                   {p.practices.map((x, i) => (
                     <Row key={i} k={x.role || "Practice"} v={<>{x.hospital}<span className="sub">{[x.address, x.city, x.state].filter(Boolean).join(", ")}</span><span className="sub">{x.timings}</span></>} />
                   ))}
-                  <Row k="Consultation fee" v={p.consultationFee && `₹${p.consultationFee}`} />
                   <Row k="Languages" v={p.languages.join(", ")} />
                   <Row k="Memberships" v={p.memberships.join("; ")} />
                   <Row k="Awards" v={p.awards.join("; ")} />

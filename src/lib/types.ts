@@ -38,7 +38,6 @@ export interface DoctorProfile {
   additionalRegistrations: Registration[];
   qualifications: Qualification[];
   practices: Practice[];
-  consultationFee: string;
   memberships: string[];
   awards: string[];
   clinicPhone: string;
@@ -76,7 +75,6 @@ export const emptyProfile = (fullName = ""): DoctorProfile => ({
   additionalRegistrations: [],
   qualifications: [{ degree: "MBBS", specialty: "", institution: "", university: "", year: "" }],
   practices: [{ hospital: "", role: "", city: "", state: "", address: "", timings: "" }],
-  consultationFee: "",
   memberships: [],
   awards: [],
   clinicPhone: "",
