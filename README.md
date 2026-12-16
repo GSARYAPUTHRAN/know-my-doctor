@@ -39,11 +39,15 @@ npm run dev
 
 Camera access needs HTTPS (or `localhost`). To test the scanner on a phone, deploy or use a tunnel.
 
+## Deploying
+
+The Vercel project is linked to this repo: every push to `master` deploys to production. It needs
+`DATABASE_URL` (added by the Neon integration), `ADMIN_PASSWORD` and `SESSION_SECRET`.
+
 ## Before going live
 
-- **Storage.** `src/lib/db.ts` writes `data/doctors.json`, fine for a pilot on one server. Move it to
-  Postgres (for example Supabase or Neon) before deploying to serverless hosts such as Vercel,
-  whose file system does not persist.
+- **Storage.** With `DATABASE_URL` set (Neon Postgres on Vercel) data lives in a `doctors` table,
+  created automatically on first use. Without it, local development writes `data/doctors.json`.
 - **Photos** are resized in the browser and stored inline; move them to object storage at scale.
 - **Admin** is one shared password. Replace it with per-person accounts once more than a couple of
   people review profiles.
