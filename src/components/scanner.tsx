@@ -8,15 +8,17 @@ type Phase = "idle" | "starting" | "live" | "found" | "denied" | "unsupported";
 
 const CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
 
-/** Accepts a profile URL (…/d/CODE) or a bare six-character code. */
+/**
+ * Accepts any Know My Doctor profile or card link (…/d/CODE or …/d/CODE/card, from any host,
+ * so cards printed from a preview or local copy still work) or a bare six-character code.
+ */
 export function codeFromScan(text: string): string | null {
   const raw = text.trim();
   try {
     const u = new URL(raw);
-    const m = u.pathname.match(/\/d\/([A-Za-z0-9]{6})\/?$/);
-    if (m && u.host === window.location.host) return m[1].toUpperCase();
-    if (m && process.env.NEXT_PUBLIC_SITE_URL && raw.startsWith(process.env.NEXT_PUBLIC_SITE_URL)) return m[1].toUpperCase();
-    return null;
+    const m = u.pathname.match(/\/d\/([A-Za-z0-9]{6})(?:\/card)?\/?$/);
+    const code = m?.[1].toUpperCase();
+    return code && CODE_RE.test(code) ? code : null;
   } catch {
     const c = raw.toUpperCase();
     return CODE_RE.test(c) ? c : null;
@@ -50,7 +52,7 @@ export function Scanner() {
     (code: string) => {
       stop();
       setPhase("found");
-      setTimeout(() => router.push(`/d/${code}`), 650);
+      router.push(`/d/${code}`);
     },
     [router, stop],
   );
@@ -123,6 +125,16 @@ export function Scanner() {
       setPhase(name === "NotAllowedError" || name === "SecurityError" ? "denied" : "unsupported");
     }
   }, [handleText, stop]);
+
+  // If the patient already allowed the camera on an earlier visit, start scanning straight away.
+  useEffect(() => {
+    let cancelled = false;
+    navigator.permissions
+      ?.query({ name: "camera" as PermissionName })
+      .then((p) => { if (!cancelled && p.state === "granted" && !streamRef.current) start(); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [start]);
 
   useEffect(() => {
     const onStart = () => { if (!streamRef.current) start(); };

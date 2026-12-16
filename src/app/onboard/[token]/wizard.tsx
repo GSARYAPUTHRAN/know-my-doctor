@@ -8,6 +8,7 @@ import { COUNCILS, DEGREES, LANGUAGES, SPECIALTIES, STATES } from "@/lib/constan
 import { STEP_TITLES, validateStep, type Errors } from "@/lib/validate";
 import { degreeLine, displayName, formatDate, initials } from "@/lib/format";
 import { Seal } from "@/components/seal";
+import { publicOrigin } from "@/lib/public-origin";
 import { submitProfile } from "./actions";
 
 const STEP_LEADS = [
@@ -464,7 +465,7 @@ function Review({ p, onEdit }: { p: DoctorProfile; onEdit: (step: number) => voi
 
 function Success({ code, profile }: { code: string; profile: DoctorProfile }) {
   const [svg, setSvg] = useState("");
-  const url = useMemo(() => (typeof window === "undefined" ? "" : `${window.location.origin}/d/${code}`), [code]);
+  const url = useMemo(() => (typeof window === "undefined" ? "" : `${publicOrigin()}/d/${code}`), [code]);
 
   useEffect(() => {
     QRCode.toString(url, { type: "svg", margin: 0, color: { dark: "#000000ff", light: "#00000000" } }).then((s) =>

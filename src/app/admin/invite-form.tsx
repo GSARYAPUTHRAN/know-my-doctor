@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { invite, type InviteState } from "./actions";
+import { publicOrigin } from "@/lib/public-origin";
 
 export function InviteForm() {
   const [state, action, pending] = useActionState<InviteState | undefined, FormData>(invite, undefined);
@@ -11,7 +12,7 @@ export function InviteForm() {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setOrigin(window.location.origin);
+    setOrigin(publicOrigin());
   }, []);
   useEffect(() => {
     if (state?.invite) formRef.current?.reset();
