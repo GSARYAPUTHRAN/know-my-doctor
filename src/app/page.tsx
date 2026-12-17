@@ -20,7 +20,7 @@ export default function Home() {
           <div className="hero__copy">
             <h1 className="rise">Know who is treating you</h1>
             <p className="lead rise" style={{ "--i": 1 } as React.CSSProperties}>
-              Scan your doctor&apos;s code to see their registration and degrees.
+              Scan your doctor&apos;s code to see their Qualifications and Expertise.
             </p>
             <div className="hero__actions rise" style={{ "--i": 2 } as React.CSSProperties}>
               <ScanButton />
